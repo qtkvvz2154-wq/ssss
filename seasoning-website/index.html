@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美味调料品商城</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <header>
+        <div class="logo">
+            <h1>🍲 美味调料坊</h1>
+            <p>让每一道菜都充满惊喜！</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#categories">分类浏览</a></li>
+                <li><a href="#featured">特色商品</a></li>
+                <li><a href="cart.html" class="cart-link">购物车 <i class="fas fa-shopping-cart"></i> <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 欢迎语和横幅 -->
+    <section class="banner">
+        <div class="banner-content">
+            <h2>欢迎来到美味调料坊！</h2>
+            <p>发现上千种优质调料，为您的烹饪增添风味 🌶️🥢🍚</p>
+            <div class="animated-icons">
+                <span class="icon">🍲</span>
+                <span class="icon">🌶️</span>
+                <span class="icon">🥢</span>
+                <span class="icon">🍚</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- 分类导航 -->
+    <section id="categories" class="categories">
+        <h2>商品分类</h2>
+        <div class="category-list" id="category-list">
+            <!-- 分类将通过JS动态加载 -->
+        </div>
+    </section>
+
+    <!-- 商品展示区 -->
+    <section class="products">
+        <h2>所有商品</h2>
+        <div class="filter-bar">
+            <select id="category-filter">
+                <option value="all">所有分类</option>
+                <!-- 分类选项将通过JS动态加载 -->
+            </select>
+            <input type="text" id="search-input" placeholder="搜索商品...">
+        </div>
+        <div class="product-grid" id="product-grid">
+            <!-- 商品将通过JS动态加载 -->
+        </div>
+    </section>
+
+    <!-- 固定底部购物车栏 -->
+    <footer class="fixed-cart">
+        <div class="cart-summary">
+            <span>购物车: <span id="footer-cart-count">0</span> 件商品</span>
+            <span>总计: ฿<span id="footer-cart-total">0.00</span></span>
+        </div>
+        <a href="cart.html" class="view-cart-btn">查看购物车 <i class="fas fa-shopping-cart"></i></a>
+    </footer>
+
+    <!-- 商品详情模态框 -->
+    <div id="product-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div id="modal-product-details">
+                <!-- 商品详情将通过JS动态加载 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

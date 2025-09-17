@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>购物车 - 美味调料坊</title>
+    <link rel="stylesheet" href="cart-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=ZCOOL+QingKe+HuangYou&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <h1>🍲 美味调料坊</h1>
+            <p>您的购物车</p>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="index.html">继续购物</a></li>
+                <li><a href="index.html#categories">浏览分类</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="cart-container">
+        <h2>购物车 <i class="fas fa-shopping-cart"></i></h2>
+        
+        <div id="empty-cart" class="empty-cart">
+            <i class="fas fa-shopping-cart"></i>
+            <p>购物车是空的</p>
+            <a href="index.html" class="continue-shopping">去购物</a>
+        </div>
+        
+        <div id="cart-content" class="cart-content">
+            <div class="cart-items">
+                <!-- 购物车商品将通过JS动态加载 -->
+            </div>
+            
+            <div class="cart-summary">
+                <h3>订单摘要</h3>
+                <div class="summary-details">
+                    <div class="summary-row">
+                        <span>商品总数</span>
+                        <span id="total-items">0</span>
+                    </div>
+                    <div class="summary-row">
+                        <span>商品总价</span>
+                        <span>฿<span id="subtotal">0.00</span></span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>总计</span>
+                        <span>฿<span id="total">0.00</span></span>
+                    </div>
+                </div>
+                <button id="checkout-btn" class="checkout-btn">结算订单</button>
+            </div>
+        </div>
+    </main>
+
+    <!-- 结算模态框 -->
+    <div id="checkout-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h2>填写订单信息</h2>
+            
+            <form id="checkout-form">
+                <div class="form-group">
+                    <label for="customer-name">姓名</label>
+                    <input type="text" id="customer-name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-phone">电话</label>
+                    <input type="tel" id="customer-phone" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-address">地址</label>
+                    <textarea id="customer-address" rows="3" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="customer-notes">备注</label>
+                    <textarea id="customer-notes" rows="3"></textarea>
+                </div>
+                
+                <button type="submit" class="submit-order-btn">提交订单</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 订单确认模态框 -->
+    <div id="order-confirmation" class="modal">
+        <div class="modal-content confirmation-content">
+            <h2>订单确认 <i class="fas fa-check-circle"></i></h2>
+            <p>您的订单已成功提交！</p>
+            
+            <div class="order-details">
+                <h3>订单详情</h3>
+                <div id="order-summary">
+                    <!-- 订单摘要将通过JS动态加载 -->
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="download-receipt" class="download-btn">下载收据</button>
+                <button id="back-to-shopping" class="continue-btn">继续购物</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="cart-script.js"></script>
+</body>
+</html>

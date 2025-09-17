@@ -1,0 +1,463 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'ZCOOL QingKe HuangYou', cursive, sans-serif;
+    background-color: #fff9f0;
+    color: #5a3921;
+    line-height: 1.6;
+    padding-bottom: 70px; /* 为固定购物车留出空间 */
+}
+
+header {
+    background: linear-gradient(135deg, #ff9a3c, #ff6b6b);
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.logo h1 {
+    font-family: 'Ma Shan Zheng', cursive;
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.logo p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+}
+
+nav ul li {
+    margin-left: 1.5rem;
+}
+
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    transition: background 0.3s;
+}
+
+nav ul li a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.cart-link {
+    background: #ffd166;
+    color: #5a3921 !important;
+    display: flex;
+    align-items: center;
+}
+
+.cart-link:hover {
+    background: #ffc44d !important;
+}
+
+.banner {
+    background: url('images/decorations/banner-bg.jpg') center/cover no-repeat;
+    padding: 4rem 2rem;
+    text-align: center;
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    position: relative;
+}
+
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(90, 57, 33, 0.6);
+}
+
+.banner-content {
+    position: relative;
+    z-index: 1;
+}
+
+.banner h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.banner p {
+    font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+}
+
+.animated-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+}
+
+.animated-icons .icon {
+    font-size: 2.5rem;
+    animation: bounce 2s infinite;
+}
+
+.animated-icons .icon:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.animated-icons .icon:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+.animated-icons .icon:nth-child(4) {
+    animation-delay: 0.6s;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.categories {
+    padding: 3rem 2rem;
+    background: #fff;
+}
+
+.categories h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #ff9a3c;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.category-btn {
+    background: linear-gradient(135deg, #ffd166, #ff9a3c);
+    border: none;
+    border-radius: 30px;
+    padding: 0.8rem 1.5rem;
+    color: #5a3921;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+}
+
+.category-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(255, 154, 60, 0.3);
+}
+
+.products {
+    padding: 3rem 2rem;
+}
+
+.products h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+    font-size: 2rem;
+    color: #ff9a3c;
+    font-family: 'Ma Shan Zheng', cursive;
+}
+
+.filter-bar {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#category-filter, #search-input {
+    padding: 0.8rem 1rem;
+    border: 2px solid #ffd166;
+    border-radius: 25px;
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+}
+
+#search-input {
+    min-width: 250px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid #ffd166;
+    position: relative;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-image {
+    height: 200px;
+    background: #f8f4e9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.product-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.product-info {
+    padding: 1.5rem;
+}
+
+.product-name {
+    font-size: 1.2rem;
+    margin-bottom: 0.5rem;
+    color: #5a3921;
+}
+
+.product-name-thai {
+    font-size: 0.9rem;
+    color: #8d6e63;
+    margin-bottom: 0.5rem;
+}
+
+.product-spec {
+    font-size: 0.9rem;
+    color: #8d6e63;
+    margin-bottom: 0.5rem;
+}
+
+.product-price {
+    font-size: 1.3rem;
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.add-to-cart-btn {
+    background: #ff9a3c;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 0.7rem 1.5rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    width: 100%;
+    font-family: 'ZCOOL QingKe HuangYou', cursive;
+}
+
+.add-to-cart-btn:hover {
+    background: #ff8a2d;
+}
+
+.fixed-cart {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #5a3921;
+    color: white;
+    padding: 1rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+}
+
+.cart-summary {
+    display: flex;
+    flex-direction: column;
+}
+
+.view-cart-btn {
+    background: #ffd166;
+    color: #5a3921;
+    text-decoration: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 25px;
+    font-weight: bold;
+    transition: background 0.3s;
+}
+
+.view-cart-btn:hover {
+    background: #ffc44d;
+}
+
+/* 模态框样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1001;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: #fff9f0;
+    margin: 5% auto;
+    padding: 2rem;
+    border-radius: 15px;
+    width: 80%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+    border: 3px solid #ffd166;
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    position: absolute;
+    top: 1rem;
+    right: 1.5rem;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #ff6b6b;
+}
+
+#modal-product-details {
+    margin-top: 1.5rem;
+}
+
+.modal-product-image {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.modal-product-image img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 10px;
+}
+
+.modal-product-info {
+    margin-bottom: 1.5rem;
+}
+
+.modal-product-name {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+    color: #5a3921;
+}
+
+.modal-product-name-thai {
+    font-size: 1.1rem;
+    color: #8d6e63;
+    margin-bottom: 1rem;
+}
+
+.modal-product-spec {
+    font-size: 1rem;
+    color: #8d6e63;
+    margin-bottom: 1rem;
+}
+
+.modal-product-price {
+    font-size: 1.5rem;
+    color: #ff6b6b;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+}
+
+.quantity-selector {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.quantity-selector label {
+    margin-right: 1rem;
+}
+
+.quantity-selector input {
+    width: 60px;
+    padding: 0.5rem;
+    border: 2px solid #ffd166;
+    border-radius: 5px;
+    text-align: center;
+}
+
+.modal-add-to-cart {
+    background: #ff9a3c;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background 0.3s;
+    font-size: 1.1rem;
+    width: 100%;
+}
+
+.modal-add-to-cart:hover {
+    background: #ff8a2d;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav ul {
+        margin-top: 1rem;
+        justify-content: center;
+    }
+    
+    .filter-bar {
+        flex-direction: column;
+    }
+    
+    .product-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    }
+    
+    .fixed-cart {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+}
